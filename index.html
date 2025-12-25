@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRameswaram | Luxury Stays & Spiritual Journeys</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Lightweight icon library) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom Config for Gold Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#F9F1D8',
+                            400: '#D4AF37', // Classic Gold
+                            500: '#C5A028',
+                            600: '#B08D21',
+                        },
+                        dark: {
+                            900: '#1A1A1A',
+                            800: '#2D2D2D'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37; 
+            border-radius: 4px;
+        }
+
+        /* Smooth Scroll Behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Background Basics */
+        .hero-bg {
+            background-color: #1a1a1a;
+            /* Static Image */
+            background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglqmMotmDZC34WsnAxJCn17t198wuzQbMa2XfET9lTwpHBrIPVedx_ipom23RLu6p4pHgnzi3w8R0MO_-uWTFy82UqwGNl5BhNeDW4iqoP4otKc524Yq6CRt8_7M-4C5pYj4e97DymAk0/s1600/Rameswaram+Ramanathaswamy+Temple,+Tamilnadu,+Ramanathaswamy+Temple,+Rameswaram,+Ramanathaswamy-Temple-Rameshwaram+tAMIL+nADU.jpg');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        
+        /* Gradient Overlay to ensure text readability */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+            z-index: 1;
+        }
+
+        /* Form styling extras */
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-gray-50">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 lg:px-12 bg-dark-900/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl lg:text-3xl font-serif font-bold text-white tracking-wide">
+                Go<span class="text-gold-400">Rameswaram</span>
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="text-gray-300 hover:text-gold-400 transition text-sm uppercase tracking-wider">About</a>
+                <a href="#stays" class="text-gray-300 hover:text-gold-400 transition text-sm uppercase tracking-wider">Stays</a>
+                <a href="#enquiry" class="bg-gold-400 hover:bg-gold-500 text-white px-6 py-2 rounded-sm font-medium transition shadow-lg shadow-gold-400/20">Book Now</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 w-full bg-dark-900 border-t border-gray-800 p-4 shadow-xl">
+            <div class="flex flex-col space-y-4">
+                <a href="#about" class="text-white hover:text-gold-400">About</a>
+                <a href="#stays" class="text-white hover:text-gold-400">Accommodations</a>
+                <a href="#enquiry" class="text-gold-400 font-bold">Enquire Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="heroSection" class="hero-bg h-screen flex items-center justify-center text-center px-4 relative overflow-hidden">
+        <!-- Overlay for text contrast -->
+        <div class="hero-overlay"></div>
+
+        <div class="max-w-4xl fade-in-up relative z-10">
+            <p class="text-gold-400 uppercase tracking-[0.3em] text-sm md:text-base mb-4 font-medium">The Soul of South India</p>
+            <h1 class="text-5xl md:text-7xl font-serif text-white font-bold mb-6 leading-tight">
+                Divine Journeys,<br> <span class="italic font-light">Luxury Stays.</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">
+                Premium accommodations in Rameswaram. From ocean-view suites to serene homestays, we curate the perfect rest for your spiritual path.
+            </p>
+            <a href="#enquiry" class="inline-block bg-white text-dark-900 px-8 py-4 text-sm font-bold uppercase tracking-widest hover:bg-gold-400 hover:text-white transition duration-300 shadow-2xl">
+                Plan Your Visit
+            </a>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce z-10">
+            <i class="ph ph-arrow-down text-3xl"></i>
+        </div>
+    </header>
+
+    <!-- About / Service Section -->
+    <section id="about" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif text-dark-900 mb-4">Why Choose GoRameswaram?</h2>
+                <div class="w-24 h-1 bg-gold-400 mx-auto"></div>
+                <p class="mt-6 text-gray-500 max-w-2xl mx-auto">We are the premier booking partner in Rameswaram, holding exclusive tie-ups with every major hotel, lodge, and luxury resort in the city.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Feature 1 -->
+                <div class="group p-8 border border-gray-100 hover:border-gold-400/30 hover:shadow-xl transition duration-300 rounded-sm bg-gray-50 hover:bg-white text-center">
+                    <div class="w-16 h-16 bg-dark-900 text-gold-400 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl group-hover:bg-gold-400 group-hover:text-white transition">
+                        <i class="ph ph-buildings"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-3">Exclusive Network</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Direct partnerships with 50+ properties including high-end Hotels, Lodges, Homestays, and Dormitories.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="group p-8 border border-gray-100 hover:border-gold-400/30 hover:shadow-xl transition duration-300 rounded-sm bg-gray-50 hover:bg-white text-center">
+                    <div class="w-16 h-16 bg-dark-900 text-gold-400 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl group-hover:bg-gold-400 group-hover:text-white transition">
+                        <i class="ph ph-currency-inr"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-3">Best Rate Guarantee</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Get prices lower than online travel agencies. We negotiate the best deals for pilgrims and tourists.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="group p-8 border border-gray-100 hover:border-gold-400/30 hover:shadow-xl transition duration-300 rounded-sm bg-gray-50 hover:bg-white text-center">
+                    <div class="w-16 h-16 bg-dark-900 text-gold-400 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl group-hover:bg-gold-400 group-hover:text-white transition">
+                        <i class="ph ph-hands-praying"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-3">Tailored Experience</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Whether you are here for a Temple Darshan or a relaxing beach vacation, we find the right room for your purpose.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodations Preview -->
+    <section id="stays" class="py-20 bg-dark-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-serif mb-2">Our Collection</h2>
+                    <p class="text-gray-400">Handpicked stays for every traveler.</p>
+                </div>
+                <a href="#enquiry" class="hidden md:inline-block text-gold-400 hover:text-white transition border-b border-gold-400 pb-1 mt-4 md:mt-0">View All Options</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="relative group overflow-hidden h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop" class="object-cover w-full h-full transform group-hover:scale-110 transition duration-700" alt="Luxury Hotel">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-6 left-6">
+                        <span class="text-xs font-bold bg-gold-400 text-dark-900 px-2 py-1 mb-2 inline-block">PREMIUM</span>
+                        <h3 class="text-2xl font-serif">Luxury Hotels</h3>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="relative group overflow-hidden h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?q=80&w=2070&auto=format&fit=crop" class="object-cover w-full h-full transform group-hover:scale-110 transition duration-700" alt="Homestay">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-6 left-6">
+                        <h3 class="text-2xl font-serif">Authentic Homestays</h3>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="relative group overflow-hidden h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=2070&auto=format&fit=crop" class="object-cover w-full h-full transform group-hover:scale-110 transition duration-700" alt="Lodge">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-6 left-6">
+                        <h3 class="text-2xl font-serif">Comfort Lodges</h3>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="relative group overflow-hidden h-96 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1555854743-e3c2f6a924b6?q=80&w=2070&auto=format&fit=crop" class="object-cover w-full h-full transform group-hover:scale-110 transition duration-700" alt="Dormitory">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-6 left-6">
+                        <h3 class="text-2xl font-serif">Clean Dormitories</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENQUIRY FORM SECTION -->
+    <section id="enquiry" class="py-20 lg:py-28 relative bg-gold-100/30">
+        <!-- Decorative bg pattern -->
+        <div class="absolute top-0 right-0 opacity-10 pointer-events-none">
+            <svg width="400" height="400" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#D4AF37" d="M44.7,-76.4C58.9,-69.2,71.8,-59.1,81.6,-46.6C91.4,-34.1,98.1,-19.2,95.8,-4.9C93.5,9.5,82.2,23.3,71.1,35.1C60,46.9,49.1,56.7,37.1,64.4C25.1,72.1,12,77.7,-1.8,80.8C-15.6,83.9,-30.3,84.6,-43.3,78.2C-56.3,71.8,-67.6,58.3,-76.3,43.5C-85,28.7,-91.1,12.6,-88.9,-2.4C-86.7,-17.4,-76.2,-31.3,-64.8,-42.6C-53.4,-53.9,-41.1,-62.7,-28.4,-70.8C-15.7,-78.9,-2.6,-86.3,10.2,-84.9C23,-83.5,30.5,-101.9,44.7,-76.4Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="bg-white shadow-2xl rounded-sm overflow-hidden flex flex-col lg:flex-row">
+                
+                <!-- Left Side: Image/Text -->
+                <div class="lg:w-1/3 bg-dark-900 text-white p-12 flex flex-col justify-between relative">
+                    <div class="relative z-10">
+                        <h3 class="text-3xl font-serif mb-6">Begin Your Journey</h3>
+                        <p class="text-gray-400 mb-8 leading-relaxed">Fill out the form to get an instant quote and availability check. Our team will contact you within 30 minutes with the best options tailored to your needs.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <i class="ph ph-phone text-gold-400 text-xl"></i>
+                                <span>+91 98765 43210</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="ph ph-envelope text-gold-400 text-xl"></i>
+                                <span>bookings@gorameswaram.com</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <i class="ph ph-map-pin text-gold-400 text-xl"></i>
+                                <span>Rameswaram Main Rd, Tamil Nadu</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Texture overlay -->
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                </div>
+
+                <!-- Right Side: The Form -->
+                <div class="lg:w-2/3 p-8 lg:p-12">
+                    <h2 class="text-2xl font-serif text-dark-900 mb-8 pb-4 border-b border-gray-100">Enquiry Details</h2>
+                    
+                    <form id="bookingForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Name -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Full Name</label>
+                                <input type="text" required placeholder="John Doe" class="form-input w-full bg-gray-50 border border-gray-200 text-dark-900 px-4 py-3 rounded-sm focus:outline-none focus:bg-white">
+                            </div>
+                            
+                            <!-- Contact -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Contact Number</label>
+                                <input type="tel" required placeholder="+91 98765..." class="form-input w-full bg-gray-50 border border-gray-200 text-dark-900 px-4 py-3 rounded-sm focus:outline-none focus:bg-white">
+                            </div>
+
+                            <!-- Check-in -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Check-in Date</label>
+                                <input type="date" required class="form-input w-full bg-gray-50 border border-gray-200 text-dark-900 px-4 py-3 rounded-sm focus:outline-none focus:bg-white">
+                            </div>
+
+                            <!-- Check-out -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Check-out Date</label>
+                                <input type="date" required class="form-input w-full bg-gray-50 border border-gray-200 text-dark-900 px-4 py-3 rounded-sm focus:outline-none focus:bg-white">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Room Type Dropdown -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Preferred Room Type</label>
+                                <div class="relative">
+                                    <select required class="form-input appearance-none w-full bg-gray-50 border border-gray-200 text-dark-900 px-4 py-3 rounded-sm focus:outline-none focus:bg-white">
+                                        <option value="" disabled selected>Select Preference</option>
+                                        <option value="Hotel">Luxury Hotel</option>
+                                        <option value="Lodge">Standard Lodge</option>
+                                        <option value="Homestay">Authentic Homestay</option>
+                                        <option value="Dormitory">Dormitory</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                        <i class="ph ph-caret-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Purpose Dropdown -->
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Purpose of Visit</label>
+                                <div class="relative">
+                                    <select required class="form-input appearance-none w-full bg-gray-50 border border-gray-200 text-dark-900 px-4 py-3 rounded-sm focus:outline-none focus:bg-white">
+                                        <option value="" disabled selected>Select Purpose</option>
+                                        <option value="Pilgrim">Pilgrim / Darshan</option>
+                                        <option value="Tourist">Tourist / Sightseeing</option>
+                                        <option value="Relax">Relaxation / Staycation</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                        <i class="ph ph-caret-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Requests -->
+                        <div>
+                             <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Special Requests (Optional)</label>
+                             <textarea rows="3" placeholder="Any specific requirements?" class="form-input w-full bg-gray-50 border border-gray-200 text-dark-900 px-4 py-3 rounded-sm focus:outline-none focus:bg-white"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gold-400 hover:bg-gold-500 text-white font-bold py-4 rounded-sm shadow-lg transition duration-300 transform hover:-translate-y-1">
+                            SEND ENQUIRY
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 text-white border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 text-center md:text-left">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <a href="#" class="text-2xl font-serif font-bold text-white tracking-wide block mb-6">
+                        Go<span class="text-gold-400">Rameswaram</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Connecting devotees and travelers with the finest hospitality Rameswaram has to offer. Experience spirituality with comfort.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-gold-400 font-bold uppercase tracking-wider mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#stays" class="hover:text-white transition">Room Types</a></li>
+                        <li><a href="#enquiry" class="hover:text-white transition">Enquiry Form</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-gold-400 font-bold uppercase tracking-wider mb-6">Connect</h4>
+                    <div class="flex justify-center md:justify-start space-x-4 mb-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gold-400 hover:text-white transition"><i class="ph ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gold-400 hover:text-white transition"><i class="ph ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gold-400 hover:text-white transition"><i class="ph ph-whatsapp-logo text-xl"></i></a>
+                    </div>
+                    <p class="text-xs text-gray-600">&copy; 2023 GoRameswaram.com. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-sm shadow-2xl max-w-md w-full text-center p-8 transform scale-95 transition-all" id="modalContent">
+            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ph ph-check text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-serif font-bold text-dark-900 mb-2">Enquiry Sent!</h3>
+            <p class="text-gray-600 mb-6">Thank you for choosing GoRameswaram. Our reservation team will contact you shortly with the best available options.</p>
+            <button onclick="closeModal()" class="w-full bg-dark-900 text-white py-3 rounded-sm hover:bg-gold-400 transition">Close</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'py-3');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('shadow-lg', 'py-3');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Form Handling
+        const form = document.getElementById('bookingForm');
+        const modal = document.getElementById('successModal');
+        const modalContent = document.getElementById('modalContent');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate API call/processing
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'SENDING...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                modal.classList.remove('hidden');
+                modalContent.classList.add('scale-100');
+                modalContent.classList.remove('scale-95');
+                form.reset();
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }, 1000);
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+        }
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
